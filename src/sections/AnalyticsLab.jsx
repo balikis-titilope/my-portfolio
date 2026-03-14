@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { 
   AreaChart, 
@@ -20,6 +20,7 @@ import {
   Radar
 } from 'recharts'
 import { Info, Github, Cpu, BookOpen, Activity, Sparkles } from 'lucide-react'
+import { cn } from '../utils/cn'
 
 // Mock Data for Developer Pulse
 const techUsage = [
@@ -47,58 +48,120 @@ const focusData = [
   { name: 'Data viz', value: 25, color: '#8B5CF6' },
 ]
 
+const NODES = [
+  { city: 'London', region: 'UK-WEST-1', x: '45%', y: '15%' },
+  { city: 'New York', region: 'US-EAST-1', x: '25%', y: '30%' },
+  { city: 'Lagos', region: 'AF-WEST-1', x: '48%', y: '55%' },
+  { city: 'Tokyo', region: 'AP-NE-1', x: '85%', y: '25%' },
+  { city: 'San Francisco', region: 'US-WEST-2', x: '10%', y: '25%' },
+]
+
+function NodeTraffic() {
+  const [activeNodes, setActiveNodes] = useState(NODES.map(n => ({ ...n, status: 'healthy', load: 12 })))
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveNodes(prev => prev.map(node => {
+        if (Math.random() > 0.8) {
+          const statuses = ['healthy', 'latency', 'heavy']
+          return { 
+            ...node, 
+            status: statuses[Math.floor(Math.random() * statuses.length)],
+            load: Math.floor(Math.random() * 90) + 10
+          }
+        }
+        return node
+      }))
+    }, 3000)
+    return () => clearInterval(interval)
+  }, [])
+
+  return (
+    <div className="w-full h-[280px] relative bg-slate-900 rounded-2xl border border-slate-800 p-6 overflow-hidden">
+      {/* Background Grid Pattern */}
+      <div className="absolute inset-0 opacity-20" 
+           style={{ backgroundImage: 'radial-gradient(#2E3A5A 0.5px, transparent 0.5px)', backgroundSize: '15px 15px' }} />
+      
+      <div className="relative z-10 flex items-center justify-between mb-6">
+        <div className="flex items-center gap-2">
+           <Activity size={14} className="text-emerald-500" />
+           <span className="text-[10px] font-black uppercase text-emerald-500 tracking-[0.2em]">Global Node Traffic</span>
+        </div>
+        <div className="text-[9px] font-bold text-slate-500 uppercase">Routing: Active</div>
+      </div>
+
+      <div className="relative h-[180px] w-full border border-slate-800/50 rounded-xl bg-slate-950/50">
+         {activeNodes.map((node, i) => (
+           <motion.div
+             key={node.city}
+             className="absolute"
+             style={{ left: node.x, top: node.y }}
+             initial={false}
+           >
+             <div className="relative flex items-center justify-center">
+                <motion.div 
+                  animate={{ scale: [1, 2, 1], opacity: [0.3, 0.1, 0.3] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className={cn(
+                    "absolute w-6 h-6 rounded-full",
+                    node.status === 'healthy' ? 'bg-emerald-500' : node.status === 'latency' ? 'bg-amber-500' : 'bg-rose-500'
+                  )}
+                />
+                <div className={cn(
+                  "w-1.5 h-1.5 rounded-full",
+                  node.status === 'healthy' ? 'bg-emerald-500' : node.status === 'latency' ? 'bg-amber-500' : 'bg-rose-500'
+                )} />
+             </div>
+             <div className="absolute top-4 left-1/2 -translate-x-1/2 flex flex-col items-center whitespace-nowrap">
+                <span className="text-xs font-bold text-slate-400">{node.city}</span>
+                <span className="text-[10px] font-medium text-slate-600 uppercase tracking-tighter">{node.load}% LOAD</span>
+             </div>
+           </motion.div>
+         ))}
+      </div>
+
+      <div className="absolute bottom-4 left-6 flex items-center gap-4">
+         <div className="flex items-center gap-1.5">
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            <span className="text-[10px] font-bold text-slate-500 uppercase">Optimal</span>
+         </div>
+         <div className="flex items-center gap-1.5">
+            <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+            <span className="text-[8px] font-bold text-slate-500 uppercase">Degraded</span>
+         </div>
+         <div className="flex items-center gap-1.5">
+            <div className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+            <span className="text-[8px] font-bold text-slate-500 uppercase">Critical</span>
+         </div>
+      </div>
+    </div>
+  )
+}
+
 export function AnalyticsLab() {
   return (
     <section id="analytics" className="space-y-16 py-12">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
         <div className="space-y-4">
-          <h2 className="text-3xl font-heading font-bold">Interactive Data Experiments</h2>
-          <div className="h-1 w-20 bg-secondary rounded-full" />
+          <h2 className="text-3xl font-heading font-bold text-slate-900">Interactive Data Experiments</h2>
+          <div className="h-1.5 w-20 bg-secondary rounded-full" />
         </div>
-        <p className="max-w-md text-sm text-muted">
+        <p className="max-w-md text-sm text-slate-500 font-medium leading-relaxed">
           A showcase of predictive models, segmentation explorers, and optimization dashboards built to generate actionable business intelligence.
         </p>
       </div>
 
       {/* Developer Pulse Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {/* Tech Usage Radar */}
+        {/* Global Node Traffic replaces Radar Chart */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="dashboard-card flex flex-col items-center"
+          className="col-span-1 shadow-2xl"
         >
-          <div className="w-full flex items-center justify-between mb-4">
-            <div className="flex items-center space-x-2">
-               <Cpu size={16} className="text-primary" />
-               <h3 className="text-xs font-bold uppercase tracking-widest">Tech Usage Architecture</h3>
-            </div>
-            <div className="p-1 px-2 bg-blue-50 border border-blue-100 rounded text-[9px] text-primary font-bold">Relative Mastery %</div>
-          </div>
-          <div className="w-full h-[250px] relative">
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart cx="50%" cy="50%" outerRadius="80%" data={techUsage}>
-                <PolarGrid stroke="#E2E8F0" />
-                <PolarAngleAxis dataKey="subject" tick={{ fontSize: 10, fill: '#64748B' }} />
-                <Radar
-                  name="Proficiency"
-                  dataKey="A"
-                  stroke="#2563EB"
-                  fill="#2563EB"
-                  fillOpacity={0.2}
-                />
-              </RadarChart>
-            </ResponsiveContainer>
-            <div className="absolute bottom-0 right-0 p-2 bg-white/80 backdrop-blur rounded-lg border border-border shadow-sm max-w-[120px]">
-               <div className="flex items-center gap-1.5 mb-1">
-                  <Sparkles size={10} className="text-primary" />
-                  <p className="text-[9px] font-bold text-slate-700">System Insight</p>
-               </div>
-               <p className="text-[9px] text-muted leading-tight">Balqees shows peak architecture mastery in Python and AI/ML deployments.</p>
-            </div>
-          </div>
+          <NodeTraffic />
         </motion.div>
 
         {/* Git Activity Area */}
@@ -109,25 +172,25 @@ export function AnalyticsLab() {
           transition={{ delay: 0.1 }}
           className="dashboard-card flex flex-col col-span-1 md:col-span-2"
         >
-          <div className="w-full flex items-center justify-between mb-8">
-            <div className="flex items-center space-x-2">
+          <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+            <div className="flex items-center space-x-2 shrink-0">
                <Github size={16} className="text-slate-900" />
-               <h3 className="text-xs font-bold uppercase tracking-widest">Coding Frequency (System Pulse)</h3>
+               <h3 className="text-xs font-bold uppercase tracking-widest leading-normal">Coding Frequency (System Pulse)</h3>
             </div>
-            <div className="flex flex-col items-end">
+            <div className="flex flex-col items-start sm:items-end shrink-0">
                <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-1.5 text-[10px] text-muted">
+                  <div className="flex items-center gap-1.5 text-xs text-muted">
                      <div className="w-2 h-2 rounded-full bg-green-500" />
                      <span>Simulation Active</span>
                   </div>
-                  <div className="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full border border-green-100">+15% avg</div>
+                  <div className="text-xs font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full border border-green-100">+15% avg</div>
                </div>
-               <p className="text-[8px] text-muted font-medium mt-1">Data modeled from weekly Sprint velocity</p>
+               <p className="text-[11px] text-muted font-medium mt-1">Data modeled from weekly Sprint velocity</p>
             </div>
           </div>
-          <div className="flex-1 w-full h-[200px] relative">
+          <div className="flex-1 w-full h-[200px] relative min-w-0">
              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={activityData}>
+                <AreaChart data={activityData} margin={{ top: 10, right: 10, left: 10, bottom: 0 }}>
                    <defs>
                       <linearGradient id="gitColor" x1="0" y1="0" x2="0" y2="1">
                          <stop offset="5%" stopColor="#10B981" stopOpacity={0.1}/>
@@ -141,11 +204,20 @@ export function AnalyticsLab() {
                     contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 8px 30px rgba(0,0,0,0.05)' }} 
                     cursor={{ stroke: '#10B981', strokeWidth: 2 }}
                    />
-                   <Area type="monotone" dataKey="commits" stroke="#10B981" fillOpacity={1} fill="url(#gitColor)" strokeWidth={3} />
+                   <Area 
+                     type="monotone" 
+                     dataKey="commits" 
+                     stroke="#10B981" 
+                     fillOpacity={1} 
+                     fill="url(#gitColor)" 
+                     strokeWidth={3} 
+                     animationDuration={1500}
+                     animationBegin={500}
+                   />
                 </AreaChart>
              </ResponsiveContainer>
              <div className="absolute top-0 right-0 p-3 bg-slate-50 rounded-xl border border-border/50 max-w-[180px]">
-                <p className="text-[10px] text-slate-600 italic">"Development velocity remains high, with consistent output peaking on Fri during weekly sprint closures."</p>
+                <p className="text-xs text-slate-600 italic">"Development velocity remains high, with consistent output peaking on Fri during weekly sprint closures."</p>
              </div>
           </div>
         </motion.div>
@@ -157,7 +229,7 @@ export function AnalyticsLab() {
             <div className="relative z-10 space-y-4">
                <Activity className="text-secondary" size={20} />
                <div className="space-y-1">
-                  <p className="text-[10px] uppercase font-bold text-slate-400 tracking-widest">Model Accuracy Dashboard</p>
+                  <p className="text-xs uppercase font-bold text-slate-400 tracking-widest">Model Accuracy Dashboard</p>
                   <p className="text-lg font-bold">Predictive Pipelines</p>
                </div>
                <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">

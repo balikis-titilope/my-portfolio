@@ -2,29 +2,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 
-const blogPosts = [
-  {
-    title: 'Data Storytelling: Why the "So What" Matters',
-    category: 'Analysis',
-    date: 'March 10, 2024',
-    readTime: '5 min',
-    url: '#'
-  },
-  {
-    title: 'Frontend Meets Data Science: Building with Recharts',
-    category: 'Development',
-    date: 'Feb 28, 2024',
-    readTime: '8 min',
-    url: '#'
-  },
-  {
-    title: 'Deploying Predictive Models to Production',
-    category: 'AI/ML',
-    date: 'Feb 12, 2024',
-    readTime: '12 min',
-    url: '#'
-  }
-]
+import blogPosts from '../data/blog-posts.json'
 
 export function Insights({ onReadArticle }) {
   return (

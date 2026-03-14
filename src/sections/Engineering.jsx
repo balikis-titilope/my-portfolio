@@ -12,7 +12,7 @@ const engineeringSpecs = [
 export function Engineering() {
   return (
     <section id="engineering" className="space-y-12 py-12">
-      <div className="dashboard-card bg-[#0F172A] border-none p-12 relative overflow-hidden group">
+      <div className="dashboard-card bg-[#0F172A] border-none p-6 md:p-12 relative overflow-hidden group">
         <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
            <Cpu size={200} className="text-blue-400" />
         </div>

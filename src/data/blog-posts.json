@@ -1,0 +1,29 @@
+[
+  {
+    "id": "data-storytelling-so-what",
+    "title": "Data Storytelling: Why the \"So What\" Matters",
+    "category": "Analysis",
+    "date": "March 10, 2026",
+    "readTime": "5 min",
+    "url": "/insights/data-storytelling",
+    "excerpt": "Learn how to bridge the gap between technical metrics and business value by focusing on the narrative that matters to stakeholders."
+  },
+  {
+    "id": "frontend-recharts-guide",
+    "title": "Frontend Meets Data Science: Building with Recharts",
+    "category": "Development",
+    "date": "Feb 28, 2026",
+    "readTime": "8 min",
+    "url": "/insights/recharts-guide",
+    "excerpt": "A deep dive into creating responsive, data-dense React components using the Recharts library for complex analytical dashboards."
+  },
+  {
+    "id": "deploying-predictive-models",
+    "title": "Deploying Predictive Models to Production",
+    "category": "AI/ML",
+    "date": "Feb 12, 2026",
+    "readTime": "12 min",
+    "url": "/insights/ml-production",
+    "excerpt": "Architecting robust pipelines for moving machine learning models from Jupyter notebooks into scalable production environments."
+  }
+]

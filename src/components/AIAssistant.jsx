@@ -28,7 +28,7 @@ export function AIAssistant() {
       {/* Orb */}
       <motion.button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-primary shadow-2xl z-40 flex items-center justify-center group"
+        className="fixed bottom-4 right-4 md:bottom-8 md:right-8 w-16 h-16 rounded-full bg-primary shadow-2xl z-40 flex items-center justify-center group"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
       >
@@ -37,7 +37,7 @@ export function AIAssistant() {
         <motion.div 
           className="absolute -top-12 -left-32 bg-white px-4 py-2 rounded-xl shadow-lg border border-border opacity-0 group-hover:opacity-100 transition-opacity"
         >
-           <p className="text-[10px] font-bold text-primary whitespace-nowrap">Ask me anything! ✨</p>
+           <p className="text-xs font-bold text-primary whitespace-nowrap">Ask me anything! ✨</p>
         </motion.div>
       </motion.button>
 
@@ -48,7 +48,7 @@ export function AIAssistant() {
             initial={{ opacity: 0, y: 100, scale: 0.8 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 100, scale: 0.8 }}
-            className="fixed bottom-28 right-8 w-80 max-h-[500px] bg-white rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] border border-border z-50 overflow-hidden flex flex-col"
+            className="fixed bottom-24 left-4 right-4 md:bottom-28 md:left-auto md:right-8 md:w-80 max-h-[500px] h-[75vh] md:h-auto bg-white rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] border border-border z-50 overflow-hidden flex flex-col"
           >
             {/* Header */}
             <div className="bg-primary p-6 text-white flex items-center justify-between">
@@ -58,7 +58,7 @@ export function AIAssistant() {
                  </div>
                  <div>
                     <h3 className="text-sm font-bold">Hub Assistant</h3>
-                    <p className="text-[10px] text-white/70">AI-Powered Portfolio Guide</p>
+                    <p className="text-[11px] text-white/70">AI-Powered Portfolio Guide</p>
                  </div>
               </div>
               <button 
@@ -91,7 +91,7 @@ export function AIAssistant() {
 
             {/* Quick Questions */}
             <div className="p-4 bg-white border-t border-border space-y-2">
-               <p className="text-[10px] font-bold text-muted uppercase tracking-widest px-2 mb-3">Popular Questions</p>
+               <p className="text-xs font-bold text-muted uppercase tracking-widest px-2 mb-3">Popular Questions</p>
                <div className="flex flex-wrap gap-2">
                   {predefinedQA.map((qa, i) => (
                     <button
@@ -106,7 +106,7 @@ export function AIAssistant() {
             </div>
             
             <div className="p-4 bg-slate-50/50 flex items-center">
-               <div className="flex-1 text-[10px] text-muted text-center font-medium">
+               <div className="flex-1 text-[11px] text-muted text-center font-medium">
                   Portfolio Assistant v1.0 • Built with Framer Motion
                </div>
             </div>
